@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-mac/
+dist-mac-x64/
+dist-web/
+*.log

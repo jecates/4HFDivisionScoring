@@ -1,0 +1,44 @@
+{
+  "name": "fantasy-live-scores",
+  "version": "1.2.1",
+  "description": "Live scores for MyFantasyLeague fantasy football",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node build/make-web.js && node --test test/app.test.js test/web.test.mjs",
+    "dist": "sh build/make-installer.sh",
+    "dist:mac": "node build/make-mac.js",
+    "dist:web": "node build/make-web.js"
+  },
+  "author": "Fantasy Live Scores",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "private": true,
+  "build": {
+    "appId": "local.fantasylivescores.app",
+    "productName": "Fantasy Live Scores",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    }
+  }
+}

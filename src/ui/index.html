@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>Fantasy Live Scores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="setup" hidden>
+    <form id="connectForm" class="panel">
+      <h1>Fantasy Live Scores</h1>
+      <p class="muted">Follow your MyFantasyLeague scores as they happen.</p>
+      <label for="league">League page address or league ID</label>
+      <input id="league" required autocomplete="off" placeholder="Paste your league home page address">
+      <label for="apiKey">API key <span class="muted">(private leagues only)</span></label>
+      <input id="apiKey" type="password" autocomplete="off">
+      <p class="hint">On MyFantasyLeague, log in to your league and open Help → Developer's API.</p>
+      <p id="setupError" class="error" role="alert" hidden></p>
+      <button id="connectButton" class="primary" type="submit">Connect league</button>
+      <button id="demoButton" type="button">Try it with a sample league</button>
+    </form>
+  </section>
+
+  <section id="waiting" hidden>
+    <div class="panel">
+      <h1>Connecting…</h1>
+      <p id="waitingError" class="error" role="alert" hidden></p>
+      <p id="waitingHint" class="muted" hidden>The app will try again automatically.</p>
+      <button id="retryButton" class="primary" type="button">Try again now</button>
+      <button id="changeButton" type="button">Use a different league</button>
+    </div>
+  </section>
+
+  <div id="main" hidden>
+    <header>
+      <div class="title">
+        <h1 id="leagueName"></h1>
+        <p><span id="week"></span><span id="badge" class="badge"></span></p>
+      </div>
+      <div class="controls">
+        <select id="filter" aria-label="Show league, division or team"></select>
+        <button id="refreshButton" type="button">Refresh</button>
+        <button id="settingsButton" type="button">Settings</button>
+      </div>
+    </header>
+    <p id="banner" class="banner" role="alert" hidden></p>
+    <div class="columns">
+      <main id="main-pane">
+        <div id="board" aria-label="Scoreboard"></div>
+        <div id="detail" aria-label="Team details" hidden></div>
+      </main>
+      <aside>
+        <h2>Alerts</h2>
+        <ol id="alerts"></ol>
+      </aside>
+    </div>
+    <footer id="timing" class="muted"></footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm" method="dialog">
+      <h2>Settings</h2>
+      <label for="threshold">Alert when a lineup player moves at least this many points</label>
+      <input id="threshold" type="number" min="0.5" max="50" step="0.5" required>
+      <label for="pollSeconds">Seconds between checks during games (30 or more)</label>
+      <input id="pollSeconds" type="number" min="30" max="600" step="1" required>
+      <label for="idleMinutes">Minutes between checks when no one is playing</label>
+      <input id="idleMinutes" type="number" min="1" max="60" step="1" required>
+      <label class="check"><input id="swapAlerts" type="checkbox"> Alert when a bench player takes a lineup spot</label>
+      <label class="check"><input id="notifications" type="checkbox"> Pop-up notification when the app is in the background</label>
+      <fieldset>
+        <legend>Best ball lineup</legend>
+        <label>QB<input data-rule="qb" type="number" min="0" max="20" required></label>
+        <label>TE<input data-rule="te" type="number" min="0" max="20" required></label>
+        <label>DEF<input data-rule="def" type="number" min="0" max="20" required></label>
+        <label>RB + WR total<input data-rule="skillTotal" type="number" min="0" max="20" required></label>
+        <label>RB min<input data-rule="rbMin" type="number" min="0" max="20" required></label>
+        <label>RB max<input data-rule="rbMax" type="number" min="0" max="20" required></label>
+        <label>WR min<input data-rule="wrMin" type="number" min="0" max="20" required></label>
+        <label>WR max<input data-rule="wrMax" type="number" min="0" max="20" required></label>
+      </fieldset>
+      <p id="settingsError" class="error" role="alert" hidden></p>
+      <div class="row">
+        <button id="disconnectButton" type="button" class="danger">Disconnect league</button>
+        <span class="spacer"></span>
+        <button id="cancelButton" type="button">Cancel</button>
+        <button class="primary" type="submit" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="renderer.js"></script>
+</body>
+</html>
